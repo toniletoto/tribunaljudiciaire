@@ -3135,17 +3135,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Extension v22 : Audiences Programmées, Poster une Audience, Signature Auto Messagerie (image) & Archive de Document (signature tracée ou JPG)
 (function initV22AudiencesMailSigAndArchives() {
-    const AUD_KEY = "tjm_audiences_v22";
     const ARCH_KEY = "tjm_archives_v22";
     const MAIL_SIG_KEY = "tjm_mail_signature_v22";
     const MAIL_SIG_ENABLED_KEY = "tjm_mail_sig_enabled_v22";
 
-    let audiencesList = [];
     let archivesList = [];
     let savedMailSigDataUrl = "";
     let mailSigAutoEnabled = true;
 
-    try { audiencesList = JSON.parse(localStorage.getItem(AUD_KEY) || "[]"); } catch (_) { audiencesList = []; }
     try { archivesList = JSON.parse(localStorage.getItem(ARCH_KEY) || "[]"); } catch (_) { archivesList = []; }
     try { savedMailSigDataUrl = localStorage.getItem(MAIL_SIG_KEY) || ""; } catch (_) { savedMailSigDataUrl = ""; }
     try {
@@ -3153,9 +3150,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (rawEn !== null) mailSigAutoEnabled = rawEn === "true";
     } catch (_) {}
 
-    function saveAudiences() {
-        try { localStorage.setItem(AUD_KEY, JSON.stringify(audiencesList)); } catch (_) {}
-    }
     function saveArchives() {
         try { localStorage.setItem(ARCH_KEY, JSON.stringify(archivesList)); } catch (_) {}
     }
@@ -3236,56 +3230,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             }
         });
-    }
-
-    // Audiences Programmées rendering
-    function renderAudiences22() {
-        const countBadge = document.getElementById("staffAudiencesCountBadge");
-        if (countBadge) countBadge.textContent = String(audiencesList.length);
-
-        const visEl = document.getElementById("visitorAudiencesList");
-        if (visEl) {
-            if (!audiencesList.length) {
-                visEl.innerHTML = '<p class="empty-state">Aucune audience programmée pour le moment.</p>';
-            } else {
-                visEl.innerHTML = audiencesList.map((a) => `
-                    <article class="news-card">
-                        <div class="news-card-top">
-                            <div>
-                                <span class="gov-tag gov-tag-gold">${esc22(a.chamber || "Audience publique")}</span>
-                                <h3 class="news-card-title" style="margin-top:8px;">${esc22(a.title)}</h3>
-                            </div>
-                            <span class="news-card-meta">${esc22(a.date || "")}</span>
-                        </div>
-                        ${a.image ? `<img src="${esc22(a.image)}" alt="${esc22(a.title)}" class="news-card-img">` : ""}
-                        <p class="news-card-body">${esc22(a.content)}</p>
-                        <div class="news-card-meta">Publié par ${esc22(a.author || "Personnel")}</div>
-                    </article>
-                `).join("");
-            }
-        }
-
-        const stfEl = document.getElementById("staffAudiencesList");
-        if (stfEl) {
-            if (!audiencesList.length) {
-                stfEl.innerHTML = '<p class="empty-state">Aucune audience postée.</p>';
-            } else {
-                stfEl.innerHTML = audiencesList.map((a) => `
-                    <article class="news-card" data-aud-id="${esc22(a.id)}">
-                        <div class="news-card-top">
-                            <div>
-                                <span class="gov-tag gov-tag-gold">${esc22(a.chamber || "Audience publique")}</span>
-                                <h4 class="news-card-title" style="margin-top:8px;">${esc22(a.title)}</h4>
-                            </div>
-                            <button type="button" class="btn btn-danger btn-danger-sm" data-delete-audience="${esc22(a.id)}">Supprimer</button>
-                        </div>
-                        ${a.image ? `<img src="${esc22(a.image)}" alt="${esc22(a.title)}" class="news-card-img">` : ""}
-                        <p class="news-card-body">${esc22(a.content)}</p>
-                        <div class="news-card-meta">${esc22(a.date || "")} • ${esc22(a.author || "Personnel")}</div>
-                    </article>
-                `).join("");
-            }
-        }
     }
 
     // Archives rendering
@@ -3487,8 +3431,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        renderAudiences22();
-        renderArchives22();
+                renderArchives22();
         renderQuickRecipientChips();
         updateMailSigPreview();
 
@@ -3502,6 +3445,40 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const mailPad = attachDrawingPad("mailSigCanvas", "mailSigClearCanvas", "mailSigPenBlue", "mailSigPenDark");
+
+        const mailSigFileInput = document.getElementById("mailSigImageFile");
+        const mailClearSigImgBtn = document.getElementById("mailClearSigImageBtn");
+
+        if (mailSigFileInput) {
+            mailSigFileInput.addEventListener("change", (ev) => {
+                const file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                if (!file.type.startsWith("image/")) {
+                    setFb(document.getElementById("mailFeedback"), "Veuillez sélectionner un fichier image valide.", "error");
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || "");
+                    if (dataUrl) {
+                        saveMailSig(dataUrl);
+                        updateMailSigPreview();
+                        setFb(document.getElementById("mailFeedback"), `Image de signature chargée (${file.name}) : elle sera insérée automatiquement à l'envoi.`, "success");
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        if (mailClearSigImgBtn) {
+            mailClearSigImgBtn.addEventListener("click", () => {
+                saveMailSig("");
+                if (mailSigFileInput) mailSigFileInput.value = "";
+                updateMailSigPreview();
+                setFb(document.getElementById("mailFeedback"), "Image de signature retirée.", "success");
+            });
+        }
+
         const archPad = attachDrawingPad("archiveSigCanvas", "archiveSigClearBtn", "archiveSigPenBlue", "archiveSigPenDark");
 
         document.getElementById("mailSaveSigBtn")?.addEventListener("click", () => {
@@ -3573,53 +3550,6 @@ ${sigImgUrl}`;
             obs.observe(readerPanel, { childList: true, subtree: true });
             enrichMailReaderWithImages();
         }
-
-        // Publish audience form (same workflow as actualités -> published to visitor Audiences Programmées)
-        const audForm = document.getElementById("publishAudienceForm");
-        const audFb = document.getElementById("audienceFeedback");
-        audForm?.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const title = (document.getElementById("audienceTitle")?.value || "").trim();
-            const chamber = (document.getElementById("audienceChamber")?.value || "").trim();
-            const content = (document.getElementById("audienceContent")?.value || "").trim();
-            const imgUrl = (document.getElementById("audienceImageUrl")?.value || "").trim();
-            const fileObj = document.getElementById("audienceImageFile")?.files?.[0] || null;
-
-            if (!title || !chamber || !content) {
-                setFb(audFb, "Veuillez renseigner l'intitulé, la chambre/salle et les détails de l'audience.", "error");
-                return;
-            }
-
-            let finalImg = imgUrl;
-            if (fileObj) {
-                finalImg = await new Promise((resolve) => {
-                    const r = new FileReader();
-                    r.onload = () => resolve(String(r.result || ""));
-                    r.onerror = () => resolve(imgUrl);
-                    r.readAsDataURL(fileObj);
-                });
-            }
-
-            let author = "Personnel";
-            try {
-                const sess = JSON.parse(sessionStorage.getItem("tjm_plesk_session_v3") || "null");
-                if (sess && sess.username) author = sess.username;
-            } catch (_) {}
-
-            audiencesList.unshift({
-                id: `AUD-${Date.now()}`,
-                title,
-                chamber,
-                content,
-                image: finalImg,
-                date: new Date().toLocaleDateString("fr-FR"),
-                author
-            });
-            saveAudiences();
-            renderAudiences22();
-            audForm.reset();
-            setFb(audFb, "Audience publiée dans « Audiences Programmées » côté visiteur.", "success");
-        });
 
         // Archive document form (drawn signature or uploaded JPG/image)
         const archForm = document.getElementById("archiveDocForm");
@@ -3701,8 +3631,7 @@ ${sigImgUrl}`;
                 const id = delAud.dataset.deleteAudience;
                 audiencesList = audiencesList.filter((x) => x.id !== id);
                 saveAudiences();
-                renderAudiences22();
-                return;
+                                return;
             }
 
             const delArch = e.target.closest("[data-delete-archive]");

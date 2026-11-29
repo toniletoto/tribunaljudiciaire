@@ -71,10 +71,6 @@
                     <span class="nav-dot"></span>
                     Actualités
                 </a>
-                <a href="#audiences" class="nav-link" data-section-target="audiences">
-                    <span class="nav-dot"></span>
-                    Audiences Programmées
-                </a>
                 <a href="#personnel" class="nav-link" data-section-target="personnel">
                     <span class="nav-dot"></span>
                     Espace personnel
@@ -344,6 +340,13 @@
                                             <label for="mailSigTextInput">Signature écrite / fonction (convertie aussi en image)</label>
                                             <input type="text" id="mailSigTextInput" placeholder="Ex. Camille Laurent — Greffier du Siège">
                                         </div>
+                                        <div class="form-group">
+                                            <label for="mailSigImageFile">Ou importer une image de signature (PNG, JPG, WEBP)</label>
+                                            <input type="file" id="mailSigImageFile" accept="image/*">
+                                            <div class="form-actions">
+                                                <button type="button" id="mailClearSigImageBtn" class="btn btn-ghost btn-danger-sm">Retirer l'image</button>
+                                            </div>
+                                        </div>
                                         <div class="form-actions">
                                             <button type="button" id="mailSaveSigBtn" class="btn btn-secondary btn-danger-sm">Enregistrer ma signature</button>
                                         </div>
@@ -438,22 +441,6 @@
             </div>
         </section>
 
-        
-        <!-- AUDIENCES PROGRAMMÉES (VISITEUR) -->
-        <section id="section-audiences" class="page-section" style="display:none;" aria-label="Audiences Programmées du Tribunal Judiciaire de Marseille">
-            <div class="white-card" data-reveal>
-                <div class="card-badge-row">
-                    <span class="gov-tag">CALENDRIER DES AUDIENCES PUBLIQUES</span>
-                    <span class="gov-tag gov-tag-gold">TRIBUNAL JUDICIAIRE DE MARSEILLE</span>
-                </div>
-                <h2 class="section-heading">Audiences Programmées</h2>
-                <p class="section-subtitle">
-                    Consultez les audiences publiques programmées par le personnel du tribunal (chambre, date, horaire, objet et informations utiles).
-                </p>
-                <div id="visitorAudiencesList" class="news-grid"></div>
-            </div>
-        </section>
-
         <!-- ESPACE PERSONNEL & ADMINISTRATION STYLISÉ ET COMPLET -->
         <section id="section-personnel" class="page-section" aria-label="Espace personnel et administration">
 
@@ -534,9 +521,6 @@
                         </button>
                         <button type="button" class="subnav-btn" data-staff-tab="actualites">
                             Actualités <span id="staffNewsCountBadge" class="count-pill">0</span>
-                        </button>
-                        <button type="button" id="tabBtnAudiences" class="subnav-btn" data-staff-tab="audiences">
-                            Poster une Audience <span id="staffAudiencesCountBadge" class="count-pill">0</span>
                         </button>
                         <button type="button" id="tabBtnCandidatures" class="subnav-btn" data-staff-tab="candidatures">
                             Candidatures <span id="staffCandBadge" class="count-pill">0</span>
@@ -651,58 +635,6 @@
                             Consultez les candidatures déposées via le formulaire officiel et traitez chaque dossier.
                         </p>
                         <div id="staffCandidaturesList" class="demarches-list"></div>
-                    </div>
-                </div>
-
-                
-                <!-- ONGLET POSTER UNE AUDIENCE (MÊME SYSTÈME QUE ACTUALITÉS) -->
-                <div id="staffTabAudiences" class="staff-tab-panel hidden" data-reveal>
-                    <div class="white-card">
-                        <div class="card-badge-row">
-                            <span class="gov-tag">AUDIENCES PUBLIQUES</span>
-                            <span class="gov-tag gov-tag-gold">PUBLIÉ DANS AUDIENCES PROGRAMMÉES</span>
-                        </div>
-                        <h3 class="sub-heading">Poster une Audience publique</h3>
-                        <p class="section-subtitle">
-                            Publiez une audience publique : elle s'affichera automatiquement dans l'onglet visiteur <strong>Audiences Programmées</strong>.
-                        </p>
-
-                        <form id="publishAudienceForm" class="gov-form" novalidate>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="audienceTitle">Intitulé / Objet de l'audience <span aria-hidden="true">*</span></label>
-                                    <input type="text" id="audienceTitle" name="audienceTitle" placeholder="Ex. Audience civile — Chambre 2" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="audienceChamber">Chambre / Salle d'audience <span aria-hidden="true">*</span></label>
-                                    <input type="text" id="audienceChamber" name="audienceChamber" placeholder="Ex. Salle B • 09h30" required>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="audienceContent">Détails de l'audience publique <span aria-hidden="true">*</span></label>
-                                <textarea id="audienceContent" name="audienceContent" rows="3" placeholder="Précisez la nature de l'audience, la date, l'horaire ou les consignes d'accès..." required></textarea>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="audienceImageUrl">Lien d'image (URL optionnelle)</label>
-                                    <input type="url" id="audienceImageUrl" name="audienceImageUrl" placeholder="https://exemple.fr/audience.jpg">
-                                </div>
-                                <div class="form-group">
-                                    <label for="audienceImageFile">Ou importer une image (fichier local)</label>
-                                    <input type="file" id="audienceImageFile" name="audienceImageFile" accept="image/*">
-                                </div>
-                            </div>
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Poster l'audience</button>
-                            </div>
-                            <p id="audienceFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-                        </form>
-                    </div>
-
-                    <div class="white-card">
-                        <span class="gov-tag">AUDIENCES POSTÉES</span>
-                        <h3 class="sub-heading">Gérer / Supprimer les audiences programmées</h3>
-                        <div id="staffAudiencesList" class="news-grid"></div>
                     </div>
                 </div>
 
