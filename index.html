@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ministère de la Justice | Tribunal Judiciaire de Marseille</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-line" aria-hidden="true"></div>
+
+    <header class="header">
+        <div class="header-container">
+
+            <a href="#accueil" class="republic-logo" data-section-target="accueil">
+                <div class="flag" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <strong>RÉPUBLIQUE<br>FRANÇAISE</strong>
+                <small>Liberté • Égalité • Fraternité</small>
+            </a>
+
+            <div class="header-separator" aria-hidden="true"></div>
+
+            <div class="institution">
+                <span class="institution-label">MINISTÈRE DE LA JUSTICE • RESSORT D'AIX-EN-PROVENCE</span>
+                <h1>Tribunal Judiciaire de Marseille</h1>
+                <p>Portail d'accueil civil, messagerie courriel, suivi des démarches et gestion</p>
+            </div>
+
+            <div class="header-live-stack" style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+                <div class="header-live-pill" title="État de la synchronisation en ligne">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span id="liveSyncStatus">Synchronisation...</span>
+                </div>
+            </div>
+
+        </div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <div class="nav-container">
+                <a href="#accueil" class="nav-link active" data-section-target="accueil">
+                    <span class="nav-dot"></span>
+                    Accueil
+                </a>
+                <a href="#contacter" class="nav-link" data-section-target="contacter">
+                    <span class="nav-dot"></span>
+                    Contacter
+                </a>
+                <a href="#candidatures" class="nav-link" data-section-target="candidatures"><span class="nav-dot"></span>Candidatures</a>
+                <a href="#messagerie" class="nav-link" data-section-target="messagerie">
+                    <span class="nav-dot"></span>
+                    Messagerie
+                </a>
+                <a href="#mes-demarches" class="nav-link" data-section-target="mes-demarches">
+                    <span class="nav-dot"></span>
+                    Mes démarches
+                </a>
+                <a href="#actualites" class="nav-link" data-section-target="actualites">
+                    <span class="nav-dot"></span>
+                    Actualités
+                </a>
+                <a href="#audiences" class="nav-link" data-section-target="audiences">
+                    <span class="nav-dot"></span>
+                    Audiences Programmées
+                </a>
+                <a href="#personnel" class="nav-link" data-section-target="personnel">
+                    <span class="nav-dot"></span>
+                    Espace personnel
+                </a>
+            </div>
+            </nav>
+    </header>
+
+    <main class="main-content">
+
+        <!-- ACCUEIL CIVIL / INSTITUTIONNEL -->
+        <section id="section-accueil" class="page-section active" aria-label="Accueil Tribunal Judiciaire de Marseille">
+            <div class="hero-bento">
+                <div class="white-card hero-main-card" data-reveal>
+                    <div class="card-badge-row">
+                        <span class="gov-tag">JURIDICTION JUDICIAIRE — MARSEILLE</span>
+                        <span class="gov-tag gov-tag-gold">PORTAIL CIVIL &amp; GREFFES</span>
+                    </div>
+
+                    <h2 class="hero-title">Service public de la justice &amp; orientation civile</h2>
+                    <p class="hero-description">
+                        Accédez aux services du Tribunal Judiciaire de Marseille pour formuler une demande de rendez-vous, échanger par courriel avec les services, vérifier les informations à préparer selon votre démarche et suivre uniquement vos propres dossiers en temps réel.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-primary" data-go-section="contacter">
+                            Déposer une demande de RDV
+                        </button>
+                        <button type="button" class="btn btn-secondary" data-go-section="messagerie">
+                            Ouvrir la messagerie
+                        </button>
+                        <button type="button" class="btn btn-ghost" data-go-section="mes-demarches">
+                            Voir mes démarches
+                        </button>
+                    </div>
+
+                    <div class="civil-checklist-box">
+                        <div class="civil-checklist-head">
+                            <strong>Repères utiles avant votre démarche</strong>
+                            <span id="serviceGuideLabel">Tous services</span>
+                        </div>
+                        <p id="serviceGuideText">
+                            Renseignez votre identité, votre pseudo Discord exact pour le suivi ou la convocation, le service concerné et un motif clair afin d'accélérer l'instruction de votre demande.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-side-stack">
+                    <div class="white-card side-card" data-reveal>
+                        <span class="card-num">01</span>
+                        <h3>Accueil &amp; Greffe civil</h3>
+                        <p>Information sur l'orientation des dossiers civils, délivrance d'indications générales et prise de rendez-vous.</p>
+                    </div>
+                    <div class="white-card side-card" data-reveal>
+                        <span class="card-num">02</span>
+                        <h3>Messagerie &amp; Affaires familiales</h3>
+                        <p>Échangez par courriel avec les services via l'adresse attribuée à votre compte ou votre poste de travail.</p>
+                    </div>
+                    <div class="white-card side-card accent-card" data-reveal>
+                        <span class="card-num">03</span>
+                        <h3>Confidentialité des suivis</h3>
+                        <p>Chaque requérant ne consulte que ses propres démarches enregistrées sur son espace de suivi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTER / PRISE DE RDV -->
+        <section id="section-contacter" class="page-section" aria-label="Formulaire de contact et demande de rendez-vous">
+            <div class="white-card contact-card" data-reveal>
+                <div class="card-badge-row">
+                    <span class="gov-tag">GUICHET NUMÉRIQUE</span>
+                    <span class="gov-tag gov-tag-soft">RÉPONSE PAR MESSAGE SUR LE PORTAIL</span>
+                </div>
+
+                <h2 class="section-heading">Formulaire de demande de rendez-vous</h2>
+                <p class="section-subtitle">
+                    Remplissez ce formulaire pour soumettre votre demande. Elle apparaîtra dans <strong>Mes démarches</strong> sur cet appareil avec son statut et les messages du service.
+                </p>
+
+                <form id="rdvForm" class="gov-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+                            <input type="text" id="nom" name="nom" placeholder="Ex. Dupont" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">Prénom <span aria-hidden="true">*</span></label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Ex. Camille" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pseudoDiscord">Pseudo Discord <span aria-hidden="true">*</span></label>
+                            <input type="text" id="pseudoDiscord" name="pseudoDiscord" placeholder="Ex. lunox_67_" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Service concerné <span aria-hidden="true">*</span></label>
+                            <select id="service" name="service" required>
+                                <option value="">Sélectionner un service judiciaire</option>
+                                <option value="Greffe civil">Greffe civil</option>
+                                <option value="Juge aux affaires familiales (JAF)">Juge aux affaires familiales (JAF)</option>
+                                <option value="Bureau d'aide juridictionnelle (BAJ)">Bureau d'aide juridictionnelle (BAJ)</option>
+                                <option value="Parquet / Procureur de la République">Parquet / Procureur de la République</option>
+                                <option value="Service d'accueil unique du justiciable (SAUJ)">Service d'accueil unique du justiciable (SAUJ)</option>
+                                <option value="Greffe des tutelles &amp; protection">Greffe des tutelles &amp; protection</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateRdv">Date souhaitée <span aria-hidden="true">*</span></label>
+                            <input type="date" id="dateRdv" name="dateRdv" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motif">Motif / Objet de la démarche <span aria-hidden="true">*</span></label>
+                        <textarea id="motif" name="motif" rows="4" placeholder="Décrivez précisément votre demande, le contexte ou la référence éventuelle..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Transmettre la demande
+                        </button>
+                    </div>
+
+                    <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- MESSAGERIE TYPE COURRIEL (AUCUN MAIL PRÉ-EXISTANT) -->
+        <section id="section-messagerie" class="page-section" aria-label="Messagerie courriel">
+            <div class="white-card mail-shell-card" data-reveal>
+                <div class="mail-top-bar">
+                    <div>
+                        <div class="card-badge-row">
+                            <span class="gov-tag">MESSAGERIE INSTITUTIONNELLE</span>
+                            <span class="gov-tag gov-tag-soft" id="mailAssignedBadge">BOÎTE ATTRIBUÉE : USAGER</span>
+                        </div>
+                        <h2 class="section-heading">Messagerie courriel</h2>
+                        <p class="section-subtitle">
+                            Boîte vierge synchronisée. L'adresse expéditrice <strong>De</strong> est attribuée automatiquement à votre compte connecté (<span id="mailActiveAccountEmail">usager.tjm@justice.fr</span>).
+                        </p>
+                    </div>
+                    <button type="button" id="mailGoPersonnelBtn" class="btn btn-secondary">
+                        Changer de compte / Poste
+                    </button>
+                </div>
+
+                <div class="mail-grid">
+                    <!-- Colonne gauche : dossiers & boîte attribuée -->
+                    <aside class="mail-sidebar-panel">
+                        <div class="mail-identity-box">
+                            <span class="mail-identity-label">ADRESSE ATTRIBUÉE</span>
+                            <strong id="mailSidebarUser">Usager</strong>
+                            <code id="mailSidebarEmail">usager.tjm@justice.fr</code>
+                        </div>
+
+                        <div class="mail-folders" role="tablist" aria-label="Dossiers de messagerie">
+                            <button type="button" class="mail-folder-btn active" data-mail-folder="inbox">
+                                <span>Boîte de réception</span>
+                                <span id="mailInboxCount" class="count-pill">0</span>
+                            </button>
+                            <button type="button" class="mail-folder-btn" data-mail-folder="sent">
+                                <span>Messages envoyés</span>
+                                <span id="mailSentCount" class="count-pill">0</span>
+                            </button>
+                            <button type="button" class="mail-folder-btn" data-mail-folder="all">
+                                <span>Tous les messages</span>
+                                <span id="mailAllCount" class="count-pill">0</span>
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mailSearchInput">Rechercher</label>
+                            <input type="search" id="mailSearchInput" placeholder="Mail, objet, contenu...">
+                        </div>
+                    </aside>
+
+                    <!-- Colonne centre : liste des courriels -->
+                    <div class="mail-list-panel">
+                        <div class="mail-list-header">
+                            <h3 id="mailFolderTitle" class="sub-heading">Boîte de réception</h3>
+                        </div>
+                        <div id="mailThreadsList" class="mail-threads-list"></div>
+                    </div>
+
+                    <!-- Colonne droite : lecture + rédaction -->
+                    <div class="mail-reader-composer">
+                        <div id="mailReaderPanel" class="mail-reader-box"></div>
+
+                        <form id="mailComposeForm" class="gov-form mail-compose-form" novalidate>
+                            <div class="mail-compose-head">
+                                <h3 class="sub-heading">Nouveau message</h3>
+                                <div id="mailQuickChips" class="mail-quick-chips" aria-label="Destinataires rapides"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mailFromInput">De (adresse attribuée)</label>
+                                    <input type="text" id="mailFromInput" name="from" readonly>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="mailToInput">À (destinataire) <span aria-hidden="true">*</span></label>
+                                    <input
+                                        type="email"
+                                        id="mailToInput"
+                                        name="to"
+                                        list="mailDirectoryList"
+                                        placeholder="Ex. greffe.tjm@justice.fr"
+                                        required
+                                    >
+                                    <datalist id="mailDirectoryList"></datalist>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mailSubjectInput">Objet <span aria-hidden="true">*</span></label>
+                                <input type="text" id="mailSubjectInput" name="subject" placeholder="Objet de votre message" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mailBodyInput">Message <span aria-hidden="true">*</span></label>
+                                <textarea id="mailBodyInput" name="body" rows="4" placeholder="Rédigez votre courriel..." required></textarea>
+                            </div>
+
+                            <div class="mail-signature-studio">
+                                <div class="mail-sig-header">
+                                    <div>
+                                        <span class="gov-tag gov-tag-gold">SIGNATURE AUTOMATIQUE</span>
+                                        <strong class="mail-sig-title">Créer ou personnaliser ma signature (insérée en image à chaque message)</strong>
+                                    </div>
+                                    <label class="mail-sig-toggle">
+                                        <input type="checkbox" id="mailAutoSigEnabled" checked>
+                                        <span>Insérer automatiquement à chaque envoi</span>
+                                    </label>
+                                </div>
+
+                                <div class="mail-sig-grid">
+                                    <div class="mail-sig-pad-wrap">
+                                        <div class="mail-sig-pad-bar">
+                                            <span>Tracer votre signature :</span>
+                                            <div class="mail-sig-tools">
+                                                <button type="button" id="mailSigPenBlue" class="btn btn-ghost btn-danger-sm">Encre bleue</button>
+                                                <button type="button" id="mailSigPenDark" class="btn btn-ghost btn-danger-sm">Encre noire</button>
+                                                <button type="button" id="mailSigClearCanvas" class="btn btn-danger btn-danger-sm">Effacer tracé</button>
+                                            </div>
+                                        </div>
+                                        <canvas id="mailSigCanvas" width="380" height="115" class="sig-canvas"></canvas>
+                                    </div>
+
+                                    <div class="mail-sig-text-wrap">
+                                        <div class="form-group">
+                                            <label for="mailSigTextInput">Signature écrite / fonction (convertie aussi en image)</label>
+                                            <input type="text" id="mailSigTextInput" placeholder="Ex. Camille Laurent — Greffier du Siège">
+                                        </div>
+                                        <div class="form-actions">
+                                            <button type="button" id="mailSaveSigBtn" class="btn btn-secondary btn-danger-sm">Enregistrer ma signature</button>
+                                        </div>
+                                        <div class="mail-sig-preview-box">
+                                            <small>Aperçu de l'image signature automatique :</small>
+                                            <img id="mailSigPreviewImg" alt="Aperçu signature automatique" class="mail-sig-preview-img hidden">
+                                            <span id="mailSigEmptyHint" class="empty-state">Aucune signature enregistrée pour le moment.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Envoyer</button>
+                                <button type="button" id="mailClearFormBtn" class="btn btn-ghost">Vider les champs</button>
+                            </div>
+
+                            <p id="mailFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MES DÉMARCHES (UNIQUEMENT LES DÉMARCHES DU VISITEUR) -->
+        <section id="section-mes-demarches" class="page-section" aria-label="Suivi de mes démarches">
+            <div class="white-card" data-reveal>
+                <div class="card-badge-row">
+                    <span class="gov-tag">ESPACE VISITEUR PRIVÉ</span>
+                    <span class="gov-tag gov-tag-soft">MES DOSSIERS UNIQUEMENT</span>
+                </div>
+
+                <h2 class="section-heading">Mes démarches</h2>
+                <p class="section-subtitle">
+                    Seules vos propres démarches sont affichées ici. Si vous avez déposé une demande sur un autre appareil, vous pouvez rattacher votre dossier par son identifiant exact (<code>RDV-...</code>).
+                </p>
+
+                <div class="kpi-strip">
+                    <div class="kpi-box">
+                        <span class="kpi-label">Mes demandes</span>
+                        <strong id="kpiTotal">0</strong>
+                    </div>
+                    <div class="kpi-box kpi-pending">
+                        <span class="kpi-label">En attente</span>
+                        <strong id="kpiPending">0</strong>
+                    </div>
+                    <div class="kpi-box kpi-accepted">
+                        <span class="kpi-label">Acceptées</span>
+                        <strong id="kpiAccepted">0</strong>
+                    </div>
+                    <div class="kpi-box kpi-refused">
+                        <span class="kpi-label">Refusées</span>
+                        <strong id="kpiRefused">0</strong>
+                    </div>
+                </div>
+
+                <div class="filter-toolbar">
+                    <div class="form-group search-input-wrap">
+                        <label for="suiviSearch">Filtrer mes démarches ou rattacher un n° exact (ex. RDV-173...)</label>
+                        <input type="text" id="suiviSearch" placeholder="Rechercher dans mes démarches ou coller un RDV-... exact">
+                    </div>
+                    <div class="form-group filter-select-wrap">
+                        <label for="suiviStatusFilter">Statut</label>
+                        <select id="suiviStatusFilter">
+                            <option value="ALL">Tous les statuts</option>
+                            <option value="En attente">En attente</option>
+                            <option value="Accepté">Accepté</option>
+                            <option value="Refusé">Refusé</option>
+                        </select>
+                    </div>
+                    <button type="button" id="claimRdvBtn" class="btn btn-secondary">Rattacher un RDV-...</button>
+                    <button type="button" id="suiviResetBtn" class="btn btn-ghost">Réinitialiser</button>
+                </div>
+
+                <p id="visitorClaimFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                <div id="visitorDemarchesList" class="demarches-list"></div>
+            </div>
+        </section>
+
+                <!-- ACTUALITÉS JUDICIAIRES (VISITEUR) -->
+        <section id="section-actualites" class="page-section" aria-label="Actualités du Tribunal Judiciaire de Marseille">
+            <div class="white-card" data-reveal>
+                <div class="card-badge-row">
+                    <span class="gov-tag">COMMUNICATION INSTITUTIONNELLE</span>
+                    <span class="gov-tag gov-tag-gold">TRIBUNAL JUDICIAIRE DE MARSEILLE</span>
+                </div>
+                <h2 class="section-heading">Actualités de la juridiction</h2>
+                <p class="section-subtitle">
+                    Consultez les annonces officielles, horaires d'audience, permanences des greffes et informations pratiques publiées par le personnel du tribunal.
+                </p>
+                <div id="visitorNewsList" class="news-grid"></div>
+            </div>
+        </section>
+
+        
+        <!-- AUDIENCES PROGRAMMÉES (VISITEUR) -->
+        <section id="section-audiences" class="page-section" style="display:none;" aria-label="Audiences Programmées du Tribunal Judiciaire de Marseille">
+            <div class="white-card" data-reveal>
+                <div class="card-badge-row">
+                    <span class="gov-tag">CALENDRIER DES AUDIENCES PUBLIQUES</span>
+                    <span class="gov-tag gov-tag-gold">TRIBUNAL JUDICIAIRE DE MARSEILLE</span>
+                </div>
+                <h2 class="section-heading">Audiences Programmées</h2>
+                <p class="section-subtitle">
+                    Consultez les audiences publiques programmées par le personnel du tribunal (chambre, date, horaire, objet et informations utiles).
+                </p>
+                <div id="visitorAudiencesList" class="news-grid"></div>
+            </div>
+        </section>
+
+        <!-- ESPACE PERSONNEL & ADMINISTRATION STYLISÉ ET COMPLET -->
+        <section id="section-personnel" class="page-section" aria-label="Espace personnel et administration">
+
+            <!-- CONNEXION -->
+            <div id="staffLoginPanel" class="white-card login-card" data-reveal>
+                <span class="gov-tag">AUTHENTIFICATION AGENT &amp; MAGISTRAT</span>
+                <h2 class="section-heading">Connexion à l'espace personnel</h2>
+                <p class="section-subtitle">
+                    Connectez-vous avec votre compte professionnel (par défaut : <code>admin</code> / <code>admin2026</code> ou <code>greffe</code> / <code>justice2026</code>). Chaque profil dispose de son corps judiciaire (Magistrat, Siège, Parquet, Greffe, Administration) et de sa boîte mail attribuée.
+                </p>
+
+                <form id="staffLoginForm" class="gov-form" novalidate>
+                    <div class="form-group">
+                        <label for="staffUsername">Identifiant <span aria-hidden="true">*</span></label>
+                        <input type="text" id="staffUsername" name="username" placeholder="Ex. admin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="staffPassword">Mot de passe <span aria-hidden="true">*</span></label>
+                        <input type="password" id="staffPassword" name="password" placeholder="••••••••••" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Se connecter</button>
+                    </div>
+
+                    <p id="loginFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <!-- TABLEAU DE BORD CONNECTÉ STYLISÉ -->
+            <div id="staffDashboardPanel" class="staff-workspace hidden">
+
+                <div class="white-card dashboard-banner" data-reveal>
+                    <div class="dashboard-header">
+                        <div>
+                            <div class="card-badge-row">
+                                <span class="gov-tag">POSTE DE TRAVAIL JUDICIAIRE</span>
+                                <span id="currentUserRoleBadge" class="role-badge">PERSONNEL</span>
+                                <span id="currentUserCorpsBadge" class="gov-tag gov-tag-gold">GREFFE CIVIL</span>
+                                <span id="currentUserEmailBadge" class="gov-tag gov-tag-soft">greffe.tjm@justice.fr</span>
+                            </div>
+                            <h2 class="section-heading">Espace personnel — <span id="currentUserName">Agent</span></h2>
+                            <p class="section-subtitle">
+                                Pilotez les dossiers, le statut des agents, la création de profils (Magistrat, Siège, Parquet, Greffe...) avec autorisation d'administration et les démarches de rendez-vous.
+                            </p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" data-go-section="messagerie" class="btn btn-secondary">Ma boîte mail</button>
+                            <button type="button" id="staffLogoutBtn" class="btn btn-ghost">Déconnexion</button>
+                        </div>
+                    </div>
+
+                    <!-- KPI DE GESTION CÔTÉ PERSONNEL -->
+                    <div class="staff-kpi-strip">
+                        <div class="kpi-box">
+                            <span class="kpi-label">Total démarches RDV</span>
+                            <strong id="staffKpiRdvTotal">0</strong>
+                        </div>
+                        <div class="kpi-box kpi-pending">
+                            <span class="kpi-label">RDV en attente</span>
+                            <strong id="staffKpiRdvPending">0</strong>
+                        </div>
+                        <div class="kpi-box kpi-accepted">
+                            <span class="kpi-label">Agents / Profils actifs</span>
+                            <strong id="staffKpiProfilesActive">0</strong>
+                        </div>
+                        <div class="kpi-box">
+                            <span class="kpi-label">Autorisations Admin</span>
+                            <strong id="staffKpiAdmins">0</strong>
+                        </div>
+                    </div>
+
+                    <!-- ONGLETS DEMANDÉS : CRÉATION PROFIL & AUTORISATION ADMIN / GESTION STATUT / DÉMARCHES RDV -->
+                    <div class="staff-subnav" role="tablist" aria-label="Modules de gestion de l'espace personnel">
+                        <button type="button" class="subnav-btn active" data-staff-tab="rdv">
+                            Démarches RDV <span id="staffRdvCountBadge" class="count-pill">0</span>
+                        </button>
+                        <button type="button" class="subnav-btn" data-staff-tab="actualites">
+                            Actualités <span id="staffNewsCountBadge" class="count-pill">0</span>
+                        </button>
+                        <button type="button" id="tabBtnAudiences" class="subnav-btn" data-staff-tab="audiences">
+                            Poster une Audience <span id="staffAudiencesCountBadge" class="count-pill">0</span>
+                        </button>
+                        <button type="button" id="tabBtnCandidatures" class="subnav-btn" data-staff-tab="candidatures">
+                            Candidatures <span id="staffCandBadge" class="count-pill">0</span>
+                        </button>
+                        <button type="button" id="tabBtnArchives" class="subnav-btn" data-staff-tab="archives">
+                            Archive de Document <span id="staffArchivesCountBadge" class="count-pill">0</span>
+                        </button>
+                        <button type="button" id="tabBtnProfils" class="subnav-btn hidden" data-staff-tab="profils">
+                            Création profil &amp; Autorisation Admin <span id="staffAccountsCountBadge" class="count-pill">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ONGLET 1 : DÉMARCHES RDV (INSTRUCTION, CRÉATION DIRECTE, FILTRES & DÉCISIONS) -->
+                <div id="staffTabRdv" class="staff-tab-panel active" data-reveal>
+                    <div class="white-card">
+                        <div class="card-badge-row">
+                            <span class="gov-tag">DÉMARCHES &amp; RENDEZ-VOUS</span>
+                            <span class="gov-tag gov-tag-soft">INSTRUCTION &amp; CONVOCATION</span>
+                        </div>
+                        <h3 class="sub-heading">Démarches rendez-vous</h3>
+                        <p class="section-subtitle">
+                            Traitez les demandes reçues, modifiez leur statut (<strong>En attente</strong>, <strong>Accepté</strong>, <strong>Refusé</strong>), transmettez un message au requérant ou enregistrez une convocation manuelle.
+                        </p>
+
+                        <div class="filter-toolbar compact-toolbar">
+                            <div class="form-group search-input-wrap">
+                                <label for="staffSearch">Rechercher (nom, RDV-..., Discord, service)</label>
+                                <input type="text" id="staffSearch" placeholder="Filtrer les démarches RDV...">
+                            </div>
+                            <div class="form-group filter-select-wrap">
+                                <label for="staffStatusFilter">Statut</label>
+                                <select id="staffStatusFilter">
+                                    <option value="ALL">Tous les statuts</option>
+                                    <option value="En attente">En attente</option>
+                                    <option value="Accepté">Accepté</option>
+                                    <option value="Refusé">Refusé</option>
+                                </select>
+                            </div>
+                            <button type="button" id="staffExportCsvBtn" class="btn btn-secondary">Exporter CSV</button>
+                        </div>
+
+                        <p id="staffFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        <div id="staffDemarchesList" class="demarches-list"></div>
+                    </div>
+</div>
+<p id="statusBoardFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        <div id="staffStatusBoardList" class="status-board-grid"></div>
+                    </div>
+                </div>
+
+                                <!-- ONGLET ACTUALITÉS : PUBLIER & SUPPRIMER -->
+                <div id="staffTabActualites" class="staff-tab-panel hidden" data-reveal>
+                    <div class="white-card">
+                        <div class="card-badge-row">
+                            <span class="gov-tag">PUBLICATION OFFICIELLE</span>
+                            <span class="gov-tag gov-tag-gold">VISIBLE CÔTÉ VISITEUR</span>
+                        </div>
+                        <h3 class="sub-heading">Publier une actualité judiciaire</h3>
+                        <p class="section-subtitle">
+                            Diffusez une information aux visiteurs (permanence, audience, changement d'accueil, procédure).
+                        </p>
+
+                        <form id="publishNewsForm" class="gov-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newsTitle">Titre de l'actualité <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="newsTitle" name="newsTitle" placeholder="Ex. Permanence du greffe civil" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newsCategory">Catégorie <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="newsCategory" name="newsCategory" placeholder="Écrivez la catégorie..." required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsContent">Contenu de l'actualité <span aria-hidden="true">*</span></label>
+                                <textarea id="newsContent" name="newsContent" rows="3" placeholder="Rédigez le message visible par les visiteurs..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newsImageUrl">Lien d'image (URL optionnelle)</label>
+                                    <input type="url" id="newsImageUrl" name="newsImageUrl" placeholder="https://exemple.fr/image.jpg">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newsImageFile">Ou importer une image (fichier local)</label>
+                                    <input type="file" id="newsImageFile" name="newsImageFile" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Publier l'actualité</button>
+                            </div>
+                            <p id="newsFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="white-card">
+                        <span class="gov-tag">ACTUALITÉS PUBLIÉES</span>
+                        <h3 class="sub-heading">Gérer / Supprimer les actualités</h3>
+                        <div id="staffNewsList" class="news-grid"></div>
+                    </div>
+                </div>
+
+                                <!-- ONGLET CANDIDATURES : RÉCEPTION & TRAITEMENT -->
+                <div id="staffTabCandidatures" class="staff-tab-panel hidden" data-reveal>
+                    <div class="white-card">
+                        <div class="card-badge-row">
+                            <span class="gov-tag">RECRUTEMENT &amp; CANDIDATURES</span>
+                            <span class="gov-tag gov-tag-gold">DOSSIERS REÇUS</span>
+                        </div>
+                        <h3 class="sub-heading">Candidatures reçues</h3>
+                        <p class="section-subtitle">
+                            Consultez les candidatures déposées via le formulaire officiel et traitez chaque dossier.
+                        </p>
+                        <div id="staffCandidaturesList" class="demarches-list"></div>
+                    </div>
+                </div>
+
+                
+                <!-- ONGLET POSTER UNE AUDIENCE (MÊME SYSTÈME QUE ACTUALITÉS) -->
+                <div id="staffTabAudiences" class="staff-tab-panel hidden" data-reveal>
+                    <div class="white-card">
+                        <div class="card-badge-row">
+                            <span class="gov-tag">AUDIENCES PUBLIQUES</span>
+                            <span class="gov-tag gov-tag-gold">PUBLIÉ DANS AUDIENCES PROGRAMMÉES</span>
+                        </div>
+                        <h3 class="sub-heading">Poster une Audience publique</h3>
+                        <p class="section-subtitle">
+                            Publiez une audience publique : elle s'affichera automatiquement dans l'onglet visiteur <strong>Audiences Programmées</strong>.
+                        </p>
+
+                        <form id="publishAudienceForm" class="gov-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="audienceTitle">Intitulé / Objet de l'audience <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="audienceTitle" name="audienceTitle" placeholder="Ex. Audience civile — Chambre 2" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="audienceChamber">Chambre / Salle d'audience <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="audienceChamber" name="audienceChamber" placeholder="Ex. Salle B • 09h30" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="audienceContent">Détails de l'audience publique <span aria-hidden="true">*</span></label>
+                                <textarea id="audienceContent" name="audienceContent" rows="3" placeholder="Précisez la nature de l'audience, la date, l'horaire ou les consignes d'accès..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="audienceImageUrl">Lien d'image (URL optionnelle)</label>
+                                    <input type="url" id="audienceImageUrl" name="audienceImageUrl" placeholder="https://exemple.fr/audience.jpg">
+                                </div>
+                                <div class="form-group">
+                                    <label for="audienceImageFile">Ou importer une image (fichier local)</label>
+                                    <input type="file" id="audienceImageFile" name="audienceImageFile" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Poster l'audience</button>
+                            </div>
+                            <p id="audienceFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="white-card">
+                        <span class="gov-tag">AUDIENCES POSTÉES</span>
+                        <h3 class="sub-heading">Gérer / Supprimer les audiences programmées</h3>
+                        <div id="staffAudiencesList" class="news-grid"></div>
+                    </div>
+                </div>
+
+                <!-- ONGLET ARCHIVE DE DOCUMENT AVEC SIGNATURE (TRACÉ OU JPG) -->
+                <div id="staffTabArchives" class="staff-tab-panel hidden" data-reveal>
+                    <div class="white-card">
+                        <div class="card-badge-row">
+                            <span class="gov-tag">ARCHIVAGE OFFICIEL</span>
+                            <span class="gov-tag gov-tag-gold">SIGNATURE MANUSCRITE OU JPG</span>
+                        </div>
+                        <h3 class="sub-heading">Archive de Document</h3>
+                        <p class="section-subtitle">
+                            Ajoutez un document officiel à l'archive et apposez votre signature en la traçant directement ou en important une image (JPG, PNG...).
+                        </p>
+
+                        <form id="archiveDocForm" class="gov-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="archiveDocTitle">Titre / Référence du document <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="archiveDocTitle" name="archiveDocTitle" placeholder="Ex. Ordonnance — Dossier n° 2026-142" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="archiveSignerName">Nom et qualité du signataire <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="archiveSignerName" name="archiveSignerName" placeholder="Ex. Maître Martin — Greffier" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="archiveDocFile">Document à archiver (PDF, DOC, JPG, PNG...)</label>
+                                    <input type="file" id="archiveDocFile" name="archiveDocFile" accept=".pdf,.doc,.docx,.txt,image/*">
+                                </div>
+                                <div class="form-group">
+                                    <label for="archiveSigJpgFile">Importer une signature en JPG / image</label>
+                                    <input type="file" id="archiveSigJpgFile" name="archiveSigJpgFile" accept="image/jpeg,image/jpg,image/png,image/*">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="archiveDocNotes">Résumé / Observations de classement</label>
+                                <textarea id="archiveDocNotes" name="archiveDocNotes" rows="3" placeholder="Notes d'archivage, mentions particulières..."></textarea>
+                            </div>
+
+                            <div class="archive-sig-box">
+                                <div class="mail-sig-pad-bar">
+                                    <span><strong>Signer vous-même le document :</strong> tracez votre signature ci-dessous</span>
+                                    <div class="mail-sig-tools">
+                                        <button type="button" id="archiveSigPenBlue" class="btn btn-ghost btn-danger-sm">Bleu</button>
+                                        <button type="button" id="archiveSigPenDark" class="btn btn-ghost btn-danger-sm">Noir</button>
+                                        <button type="button" id="archiveSigClearBtn" class="btn btn-danger btn-danger-sm">Effacer tracé</button>
+                                    </div>
+                                </div>
+                                <canvas id="archiveSigCanvas" width="420" height="120" class="sig-canvas"></canvas>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Archiver et signer le document</button>
+                            </div>
+
+                            <p id="archiveFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="white-card">
+                        <span class="gov-tag">COFFRE D'ARCHIVES</span>
+                        <h3 class="sub-heading">Documents archivés et signés</h3>
+                        <div id="staffArchivesList" class="news-grid"></div>
+                    </div>
+                </div>
+
+                <!-- ONGLET 3 : CRÉATION DE PROFIL (MAGISTRAT, SIÈGE, PARQUET...) & AUTORISATION ADMINISTRATION -->
+                <div id="staffTabProfils" class="staff-tab-panel hidden" data-reveal>
+                    <div class="white-card admin-card">
+                        <span class="gov-tag gov-tag-red">CRÉATION DE PROFIL &amp; AUTORISATION D'ADMINISTRATION</span>
+                        <h3 class="sub-heading">Créer un profil personnel / magistrat / siège / parquet</h3>
+                        <p class="section-subtitle">
+                            Renseignez l'identifiant, le mot de passe, le corps ou fonction (<strong>Magistrat</strong>, <strong>Siège</strong>, <strong>Parquet</strong>, <strong>Greffe</strong>, <strong>Administration</strong>, <strong>Service civil / JAF</strong>) et cochez ou choisissez l'<strong>Autorisation d'administration</strong> (Accordée ou Refusée / Accès standard).
+                        </p>
+
+                        <form id="createUserForm" class="gov-form" novalidate>
+                            <div class="form-row-3">
+                                <div class="form-group">
+                                    <label for="newUserLogin">Identifiant <span aria-hidden="true">*</span></label>
+                                    <input type="text" id="newUserLogin" name="newUserLogin" placeholder="Ex. juge_marseille" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newUserPassword">Mot de passe <span aria-hidden="true">*</span></label>
+                                    <input type="password" id="newUserPassword" name="newUserPassword" placeholder="Minimum 6 caractères" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newUserCorps">Corps / Profil judiciaire <span aria-hidden="true">*</span></label>
+                                    <select id="newUserCorps" name="newUserCorps" required>
+                                        <option value="Magistrat">Magistrat</option>
+                                        <option value="Siège">Siège</option>
+                                        <option value="Parquet">Parquet</option>
+                                        <option value="Greffe">Greffe</option>
+                                        <option value="Administration">Administration</option>
+                                        <option value="Affaires familiales (JAF)">Affaires familiales (JAF)</option>
+                                        <option value="Accueil &amp; Sécurité">Accueil &amp; Sécurité</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newUserRole">Autorisation d'administration <span aria-hidden="true">*</span></label>
+                                    <select id="newUserRole" name="newUserRole" required>
+                                        <option value="staff">Non — Accès personnel standard (sans droit admin)</option>
+                                        <option value="admin">Oui — Autorisation d'administration accordée</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newUserEmail">Adresse mail attribuée (optionnel — auto si vide)</label>
+                                    <input type="email" id="newUserEmail" name="newUserEmail" placeholder="Ex. siege.marseille@justice.fr">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Créer le profil</button>
+                            </div>
+
+                            <p id="createUserFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+
+                    <div class="white-card">
+                        <span class="gov-tag">PROFILS &amp; AUTORISATIONS EXISTANTS</span>
+                        <h3 class="sub-heading">Gestion des profils &amp; autorisations (Modifier / Supprimer)</h3>
+                        <p class="section-subtitle">
+                            Modifiez le corps (Magistrat, Siège, Parquet, Greffe...), l'autorisation d'administration, l'adresse mail attribuée ou le mot de passe d'un profil, ou supprimez un compte.
+                        </p>
+
+                        <p id="manageAccountsFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                        <div id="accountsList" class="accounts-grid"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    
+                <!-- CANDIDATURES (MÊME STYLE & STRUCTURE QUE DÉMARCHE RDV) -->
+        <section id="section-candidatures" class="page-section" style="display:none;" aria-label="Formulaire de candidature">
+            <div class="white-card contact-card cand-card" data-reveal>
+
+                <div class="card-badge-row">
+                    <span class="gov-tag">RECRUTEMENT &amp; CANDIDATURES</span>
+                    <span class="gov-tag gov-tag-gold">TRANSMISSION DIRECTE AU PERSONNEL</span>
+                </div>
+
+                <h2 class="section-heading">Formulaire de candidature officiel</h2>
+                <p class="section-subtitle">
+                    Remplissez ce formulaire pour déposer votre candidature auprès du Tribunal Judiciaire de Marseille.
+                </p>
+
+                <form id="candidatureForm" class="gov-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="candNom">Nom</label>
+                            <input type="text" id="candNom" name="candNom" placeholder="Ex. Moreau">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="candPrenom">Prénom</label>
+                            <input type="text" id="candPrenom" name="candPrenom" placeholder="Ex. Lucas">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="candPseudoDiscord">Pseudo Discord / Contact</label>
+                            <input type="text" id="candPseudoDiscord" name="candPseudoDiscord" placeholder="Ex. lucas_mr">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="candTelephone">Téléphone</label>
+                            <input type="tel" id="candTelephone" name="candTelephone" placeholder="06 12 34 56 78">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="candPoste">Poste / Service visé</label>
+                            <select id="candPoste" name="candPoste">
+                                <option value="">Sélectionner un poste ou service</option>
+                                <option value="Magistrat du Siège (Juge)">Magistrat du Siège (Juge)</option>
+                                <option value="Magistrat du Parquet (Procureur)">Magistrat du Parquet (Procureur)</option>
+                                <option value="Greffier">Greffier</option>
+                                <option value="Avocat">Avocat</option>
+                                <option value="Commissaire de justice (Huissier)">Commissaire de justice (Huissier)</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="candDisponibilite">Disponibilité souhaitée</label>
+                            <input type="text" id="candDisponibilite" name="candDisponibilite" placeholder="Ex. Immédiate / Temps partiel / Stage">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candCvFile">CV ou pièce jointe (optionnel)</label>
+                        <input type="file" id="candCvFile" name="candCvFile" accept=".pdf,.doc,.docx,image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candMotivation">Motivation / Objet de la candidature</label>
+                        <textarea id="candMotivation" name="candMotivation" rows="4" placeholder="Présentez votre parcours, vos compétences ou l'objet de votre candidature..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Transmettre la candidature
+                        </button>
+                    </div>
+
+                    <p id="candFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <div class="footer-flag" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <strong>RÉPUBLIQUE FRANÇAISE</strong>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Portail institutionnel — Tribunal Judiciaire de Marseille</span>
+                <span>Ministère de la Justice — Ressort d'Aix-en-Provence</span>
+                <span>© 2026</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
